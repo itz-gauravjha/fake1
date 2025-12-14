@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — <span id="title-app">School App</span></title>
+  <meta name="description" content="Privacy Policy for the School Management Android app covering student registration, notices, homework, and role-based access for admins, teachers, and parents." />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: #121934;
+      --muted: #9fb0d1;
+      --text: #eef3ff;
+      --accent: #6ea8fe;
+      --accent-2: #9d7bff;
+      --border: rgba(255,255,255,0.12);
+      --success: #37c776;
+      --warning: #ffca58;
+      --danger: #ff7474;
+      --maxw: 1100px;
+    }
+    *{ box-sizing: border-box }
+    html{ scroll-behavior: smooth }
+    body{
+      margin: 0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 800px at 80% -20%, rgba(157,123,255,.18), transparent 60%), radial-gradient(1000px 700px at -10% 20%, rgba(110,168,254,.15), transparent 55%), var(--bg);
+    }
+    header{
+      position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.7); backdrop-filter: saturate(120%) blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .container{ max-width: var(--maxw); margin: 0 auto; padding: 20px }
+    .hero{ padding: 56px 20px 12px; text-align: center }
+    h1{ font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem); margin: 0 0 12px }
+    .subtitle{ color: var(--muted); margin: 0 auto 14px; max-width: 780px }
+    .meta{
+      display: inline-flex; gap: 12px; align-items: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.03);
+      color: var(--muted); font-size: .95rem;
+    }
+    .meta .dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px rgba(55,199,118,.18) }
+    .actions{ margin: 18px 0 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap }
+    .btn{ border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color: var(--text); padding: 10px 16px; border-radius: 12px; cursor: pointer; transition: transform .08s ease, box-shadow .2s ease }
+    .btn:hover{ transform: translateY(-1px) }
+    .btn.primary{ border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #071126; font-weight: 600 }
+
+    main{ display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start; padding: 16px 20px 60px; max-width: var(--maxw); margin: 0 auto }
+    nav{ position: sticky; top: 72px }
+    .toc{ list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,.03) }
+    .toc li{ border-bottom: 1px solid var(--border) }
+    .toc li:last-child{ border-bottom: 0 }
+    .toc a{ display: block; padding: 12px 14px; color: var(--muted); text-decoration: none }
+    .toc a:hover, .toc a.active{ color: var(--text); background: rgba(110,168,254,.12) }
+
+    section{ border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border-radius: 18px; padding: 18px 20px; margin: 0 0 18px; box-shadow: 0 12px 28px rgba(0,0,0,.18) }
+    h2{ margin: 0 0 10px; font-size: clamp(1.25rem, 1rem + .9vw, 1.6rem) }
+    h3{ margin: 18px 0 8px; font-size: 1.05rem }
+    p{ margin: 8px 0 }
+    ul{ margin: 6px 0 10px 18px }
+    code.inline{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .95em; padding: .1em .35em; border: 1px solid var(--border); border-radius: 6px; background: rgba(255,255,255,.06) }
+    .pill{ display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--muted); font-size: .8rem; border: 1px solid var(--border) }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .88em; padding: .1em .4em; border: 1px solid var(--border); border-radius: 6px }
+
+    footer{ color: var(--muted); text-align: center; padding: 24px 20px 60px }
+    .foot-wrap{ max-width: var(--maxw); margin: 0 auto }
+    .brand{ font-weight: 700; color: var(--text) }
+
+    .tag{ font-size: .85rem; color: var(--muted) }
+    .callout{ border-left: 3px solid var(--accent); padding: 10px 12px; background: rgba(110,168,254,.08); border-radius: 12px }
+
+    /* Print */
+    @media print{
+      header, nav, .actions, .meta .dot{ display: none !important }
+      body{ background: #fff; color: #000 }
+      section{ page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd }
+      a{ color: #000; text-decoration: underline }
+    }
+
+    /* Small screens */
+    @media (max-width: 900px){
+      main{ grid-template-columns: 1fr }
+      nav{ position: static }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v3H5z" fill="currentColor" opacity=".5"/><path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z" fill="currentColor"/></svg>
+        <strong id="brand-app">School App</strong>
+        <span class="pill">Privacy Policy</span>
+      </div>
+      <div class="meta"><span class="dot" aria-hidden="true"></span>
+        <span>Last updated: <time id="last-updated" datetime=""></time></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Privacy Policy for <span id="hero-app">School App</span></h1>
+    <p class="subtitle">This policy explains how <span id="org-name-1">Your School/Organization</span> collects, uses, and protects information in our Android app used for student registration, notices, homework, and role-based access for admins, teachers, and parents.</p>
+    <div class="actions">
+      <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
+      <a class="btn" href="#contact">Contact Us</a>
+    </div>
+  </div>
+
+  <main>
+    <nav aria-label="Table of contents">
+      <ol class="toc" id="toc"></ol>
+    </nav>
+
+    <article id="content">
+      <section id="who-we-are">
+        <h2>1) Who We Are</h2>
+        <p><strong><span id="org-name-2">Your School/Organization</span></strong> operates the <strong><span id="app-name-1">School App</span></strong> (the “App”). If you have questions about this policy or our data practices, please contact us using the details in the <a href="#contact">Contact</a> section.</p>
+        <p class="tag">Intended audience: Students, parents/guardians, teachers, and school administrators.</p>
+      </section>
+
+      <section id="summary">
+        <h2>2) Quick Summary</h2>
+        <ul>
+          <li>We collect account and profile info needed for school operations (e.g., student details, parent contact).</li>
+          <li>Data is used for registration, notices, homework, attendance, and communication between school and home.</li>
+          <li>We do <strong>not</strong> sell personal data or show third‑party ads.</li>
+          <li>Only authorized users (Admin, Teacher, Parent) can access data relevant to their role.</li>
+          <li>You can request access, correction, export, or deletion of your data as allowed by law and school policy.</li>
+        </ul>
+      </section>
+
+      <section id="data-we-collect">
+        <h2>3) Data We Collect</h2>
+        <h3>Account & Identity</h3>
+        <ul>
+          <li>Student information: name, class/section, roll number, date of birth, address, admission/registration IDs.</li>
+          <li>Parent/guardian information: name, relationship, phone, email.</li>
+          <li>Teacher/admin information: name, employee ID, subject/class assignments, contact details.</li>
+          <li>Profile images or documents you upload (e.g., ID proof, certificates) if required by the school.</li>
+        </ul>
+        <h3>Usage & Content</h3>
+        <ul>
+          <li>Homework, assignments, attendance records, notices, and in‑app messages.</li>
+          <li>Support requests and feedback you submit.</li>
+        </ul>
+        <h3>Device & App Diagnostics</h3>
+        <ul>
+          <li>Device information (model, OS version), app version, logs, and crash data to maintain service quality.</li>
+        </ul>
+        <div class="callout"><strong>Optional services:</strong> If the school enables integrations (e.g., cloud storage, analytics, or messaging), related data may be processed by those providers. See <a href="#third-parties">Third‑Party Services</a>.</div>
+      </section>
+
+      <section id="use-of-data">
+        <h2>4) How We Use Data</h2>
+        <ul>
+          <li>To create and manage user accounts and student registrations.</li>
+          <li>To deliver core features: notices, homework posting/submission, attendance, and user directories.</li>
+          <li>To enforce role‑based access control so admins, teachers, and parents see only what they’re permitted to see.</li>
+          <li>To provide support, improve reliability, and enhance safety and security.</li>
+          <li>To comply with laws, regulations, and legitimate requests from authorities where required.</li>
+        </ul>
+      </section>
+
+      <section id="legal-bases">
+        <h2>5) Legal Bases</h2>
+        <p>Depending on your location, we rely on one or more of the following legal bases:</p>
+        <ul>
+          <li><strong>Consent</strong> (e.g., for optional features or communications).</li>
+          <li><strong>Contractual necessity</strong> (to provide the services you or your institution requested).</li>
+          <li><strong>Legitimate interests</strong> (e.g., service security and improvement) where these do not override your rights.</li>
+          <li><strong>Legal obligation</strong> (where we must keep or disclose certain data).</li>
+        </ul>
+      </section>
+
+      <section id="rbac">
+        <h2>6) Role‑Based Access (RBAC)</h2>
+        <p>We implement role‑based access so each role can access only what is necessary:</p>
+        <ul>
+          <li><strong>Admin:</strong> manage users, classes, and school‑wide data; view and update records as required for administration.</li>
+          <li><strong>Teacher:</strong> access assigned classes; post homework and notices; view student lists and attendance for their classes.</li>
+          <li><strong>Parent/Guardian:</strong> view their child’s profile, homework, notices, and attendance; update contact info where enabled.</li>
+        </ul>
+        <p>Access is logged and periodically reviewed. Authentication uses secure methods; passwords should be strong and kept confidential.</p>
+      </section>
+
+      <section id="sharing">
+        <h2>7) Sharing & Disclosures</h2>
+        <ul>
+          <li><strong>Within the school:</strong> Information is shared with authorized staff on a need‑to‑know basis.</li>
+          <li><strong>Service providers:</strong> We may share necessary data with vetted vendors who help us operate the App (e.g., hosting, analytics, messaging). They must follow our instructions and protect your data.</li>
+          <li><strong>Legal reasons:</strong> We may disclose data to comply with law, protect rights, or respond to valid legal requests.</li>
+          <li><strong>No sale of data:</strong> We do not sell personal information.</li>
+          <li><strong>No third‑party advertising:</strong> The App does not show interest‑based ads.</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>8) Security</h2>
+        <ul>
+          <li>Data is encrypted in transit; we use modern security practices to protect accounts and systems.</li>
+          <li>We limit access through RBAC and staff training. Please keep your login credentials secure.</li>
+          <li>Report suspected security issues to <a href="#contact"><span id="contact-email-1">support@example.com</span></a>.</li>
+        </ul>
+      </section>
+
+      <section id="storage">
+        <h2>9) Data Storage & Transfers</h2>
+        <p>Your data is stored on secure servers. If data is processed outside your state/country, we take appropriate safeguards permitted by law (e.g., contractual protections).</p>
+      </section>
+
+      <section id="retention">
+        <h2>10) Data Retention</h2>
+        <p>We keep personal data only as long as necessary for educational and operational purposes or as required by law. Typical retention periods:</p>
+        <ul>
+          <li>Account and student records: kept while the account is active and for a limited period afterward for audit/records.</li>
+          <li>Homework/notice content: retained according to school policies or until removed by authorized users.</li>
+          <li>Logs/diagnostics: retained for a limited time to maintain service reliability and security.</li>
+        </ul>
+      </section>
+
+      <section id="childrens-privacy">
+        <h2>11) Children’s Privacy</h2>
+        <p>This App is used in a school context. Where consent is required, it should be provided by a parent/guardian or the educational institution acting as the data controller/administrator, depending on local rules.</p>
+      </section>
+
+      <section id="your-rights">
+        <h2>12) Your Rights</h2>
+        <p>Subject to applicable laws and school policies, you may have the right to:</p>
+        <ul>
+          <li>Access a copy of your data.</li>
+          <li>Correct inaccurate or incomplete data.</li>
+          <li>Request deletion or de‑identification where permitted.</li>
+          <li>Object to or restrict certain processing.</li>
+          <li>Export your data in a portable format.</li>
+        </ul>
+        <p>To exercise these rights, please contact us using the details below. We may need to verify your identity and your relationship to a student.</p>
+      </section>
+
+      <section id="third-parties">
+        <h2>13) Third‑Party Services</h2>
+        <p>The App may include optional integrations enabled by the school. Depending on configuration, these may include:</p>
+        <ul>
+          <li>Hosting and databases (e.g., cloud infrastructure).</li>
+          <li>Crash reporting and analytics.</li>
+          <li>Push notifications or SMS/email delivery.</li>
+        </ul>
+        <p>When enabled, these providers process data under their own terms and privacy notices. We select reputable vendors and require appropriate safeguards.</p>
+      </section>
+
+      <section id="data-controller">
+        <h2>14) Data Controller / Administrator</h2>
+        <p>For most school deployments, <strong><span id="org-name-3">Your School/Organization</span></strong> acts as the data controller/administrator and determines which data is collected and how long it is retained. The App provider may act as a data processor on behalf of the school.</p>
+      </section>
+
+      <section id="changes">
+        <h2>15) Changes to This Policy</h2>
+        <p>We may update this policy to reflect changes in our practices or legal requirements. Material changes will be communicated through the App or school channels. The “Last updated” date at the top indicates the current version.</p>
+      </section>
+
+      <section id="contact">
+        <h2>16) Contact Us</h2>
+        <address>
+          <p><strong><span id="org-name-4">Your School/Organization</span></strong><br>
+          <span id="address">Your address, City, State, Postal Code, Country</span></p>
+          <p>Email: <a id="contact-email-2" href="mailto:support@example.com">support@example.com</a><br>
+          Phone: <a id="contact-phone" href="tel:+910000000000">+91-0000000000</a></p>
+          <p>Data Protection Officer (if applicable): <span id="dpo">Name</span></p>
+        </address>
+      </section>
+
+      <section id="annex">
+        <h2>Annex: Permissions Used by the App</h2>
+        <p>The App may request the following Android permissions (only when necessary for features you use):</p>
+        <ul>
+          <li><span class="kbd">CAMERA</span> — capture profile photos or homework scans (optional).</li>
+          <li><span class="kbd">READ/WRITE EXTERNAL STORAGE</span> — attach homework files or download notices (on older Android versions).</li>
+          <li><span class="kbd">INTERNET</span> — connect to school services.</li>
+          <li><span class="kbd">POST NOTIFICATIONS</span> — receive school notices and homework updates.</li>
+        </ul>
+        <p>Permissions are only used to deliver the requested functionality and can be revoked in system settings.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="foot-wrap">
+      <p><span class="brand" id="brand-app-2">School App</span> • © <span id="year"></span> <span id="org-name-5">Your School/Organization</span>. All rights reserved.</p>
+      <p class="tag">This page is a general template and should be reviewed by your institution’s legal/compliance team to meet local laws and Google Play requirements.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ======== QUICK CONFIG (edit these values) ========
+    const config = {
+      appName: 'Academix',                            // Your Android app name
+      orgName: '______',       // School or company name
+      contactEmail: 'radixwebzone@gmail.com',            // Support email
+      contactPhone: '+91-75640-75865',                // Support phone (E.164 recommended)
+      address: 'Muzaffarpur, PIN-842001, BIHAR India',
+      dpo: 'Data Protection Gaurav Kumar', // Leave as-is if not applicable
+      lastUpdated: '2025-09-01'                       // YYYY-MM-DD
+    };
+    // ==================================================
+
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    const setAttr = (id, attr, val) => { const el = document.getElementById(id); if (el) el.setAttribute(attr, val); };
+
+    // Populate dynamic fields
+    setText('brand-app', config.appName);
+    setText('brand-app-2', config.appName);
+    setText('hero-app', config.appName);
+    setText('app-name-1', config.appName);
+    ['org-name-1','org-name-2','org-name-3','org-name-4','org-name-5'].forEach(id=>setText(id, config.orgName));
+    setText('contact-email-1', config.contactEmail);
+    setText('contact-email-2', config.contactEmail);
+    setAttr('contact-email-2','href', `mailto:${config.contactEmail}`);
+    setText('contact-phone', config.contactPhone);
+    setAttr('contact-phone','href', `tel:${config.contactPhone.replace(/\s|-/g,'')}`);
+    setText('address', config.address);
+    setText('dpo', config.dpo);
+
+    // Last updated + year
+    const yyyy = new Date().getFullYear();
+    document.getElementById('year').textContent = yyyy;
+    const lu = document.getElementById('last-updated');
+    if (lu){ lu.textContent = new Date(config.lastUpdated).toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' }); lu.setAttribute('datetime', config.lastUpdated); }
+
+    // Build Table of Contents
+    const toc = document.getElementById('toc');
+    const sections = Array.from(document.querySelectorAll('article section'));
+    sections.forEach(sec => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${sec.id}`; a.textContent = sec.querySelector('h2')?.textContent || sec.id;
+      a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth', block:'start'}); history.replaceState(null,'',a.getAttribute('href')); });
+      li.appendChild(a); toc.appendChild(li);
+    });
+
+    // Active section highlight on scroll
+    const links = Array.from(toc.querySelectorAll('a'));
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = entry.target.getAttribute('id');
+        const link = links.find(l=> l.getAttribute('href') === `#${id}`);
+        if (entry.isIntersecting){ links.forEach(l=>l.classList.remove('active')); link?.classList.add('active'); }
+      })
+    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0.01 });
+    sections.forEach(s=>observer.observe(s));
+  </script>
+</body>
+</html>

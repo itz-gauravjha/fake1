@@ -1,0 +1,9 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'medicine_dao.dart';
+
+// ignore_for_file: type=lint
+mixin _$MedicineDaoMixin on DatabaseAccessor<AppDatabase> {
+  $MedicinesTable get medicines => attachedDatabase.medicines;
+  $SyncQueueTable get syncQueue => attachedDatabase.syncQueue;
+}
