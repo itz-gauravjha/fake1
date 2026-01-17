@@ -24,6 +24,17 @@
     </div>
   </main>
 
+  <!-- Footer -->
+  <footer class="footer">
+    © <span id="year"></span> RadixWebZone. All Rights Reserved.
+  </footer>
+
   <script src="script.js"></script>
+
+  <!-- Auto Year Script -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
